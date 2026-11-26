@@ -1,0 +1,212 @@
+/* NestEgg — a warm, calm look for a household's money: cream paper, deep
+   green ink, amber for spending. One stylesheet, no fonts fetched in. */
+
+:root {
+  --paper: #faf6ef;
+  --card: #fffdf8;
+  --ink: #22302b;
+  --muted: #6b7268;
+  --green: #2e6f5e;
+  --green-dark: #1f4d40;
+  --amber: #d98e32;
+  --rust: #c65b4e;
+  --line: #e3dccb;
+  --soft: #eef3ec;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 0.4rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.2rem; margin: 0 0 0.8rem; }
+h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+p { margin: 0 0 0.8rem; }
+a { color: var(--green); }
+a:hover { color: var(--green-dark); }
+
+/* Header and navigation */
+.site-header {
+  background: var(--green-dark);
+  color: #f2efe6;
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.6rem;
+}
+
+.brand { display: flex; align-items: baseline; gap: 0.5rem; color: #f2efe6; text-decoration: none; }
+.brand-mark { font-size: 1.5rem; color: #f2c879; line-height: 1; }
+.brand-name { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.01em; }
+.brand-tag { font-size: 0.85rem; opacity: 0.8; }
+
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.2rem; margin-left: auto; }
+.site-nav a {
+  color: #dce8de;
+  text-decoration: none;
+  padding: 0.45rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+.site-nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.site-nav a.active { background: #f2c879; color: var(--green-dark); font-weight: 600; }
+
+/* Page layout */
+main { max-width: 1020px; margin: 0 auto; padding: 1.4rem 1.2rem 2rem; }
+.hero { margin-bottom: 1.2rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
+.lede { font-size: 1.08rem; color: #3d4a43; max-width: 62ch; }
+.page-head { margin-bottom: 1.2rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 1px 3px rgba(34, 48, 43, 0.06);
+}
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.two-col .card { margin-bottom: 0; }
+.two-col { margin-bottom: 1.2rem; }
+
+/* Stat cards */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-bottom: 1.2rem; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem; }
+.stat-label { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.2rem; }
+.stat-value { font-size: 1.6rem; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+.stat-note { font-size: 0.85rem; color: var(--muted); margin: 0.2rem 0 0; }
+.stat.good .stat-value { color: var(--green); }
+
+/* Transactions */
+.tx-list { list-style: none; margin: 0 0 0.8rem; padding: 0; }
+.tx-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.tx-row:last-child { border-bottom: 0; }
+.tx-dot { flex: 0 0 auto; width: 11px; height: 11px; border-radius: 50%; }
+.tx-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.tx-main strong { font-weight: 600; }
+.tx-meta { font-size: 0.85rem; color: var(--muted); }
+.tx-amount { font-weight: 700; white-space: nowrap; }
+.tx-actions { display: flex; gap: 0.35rem; }
+
+/* Budget bars and meters */
+.meter { height: 10px; background: #eee7d6; border-radius: 999px; overflow: hidden; }
+.meter-fill { display: block; height: 100%; border-radius: 999px; }
+.meter-fill.over { background: var(--rust) !important; }
+.over-text { color: var(--rust); }
+.warn { color: #8a3d33; font-weight: 600; }
+.ok { color: var(--green); font-weight: 600; }
+.watch-row { margin-bottom: 0.9rem; }
+.watch-head { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 0.3rem; }
+
+/* Planner */
+.plan-row { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.plan-row:last-of-type { border-bottom: 0; }
+.plan-head { display: flex; justify-content: space-between; gap: 0.8rem; margin-bottom: 0.4rem; }
+.plan-cat { font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+.plan-figures { font-size: 0.95rem; white-space: nowrap; }
+.plan-input { display: block; margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+.money-input input { width: 7.5rem; }
+
+/* Forms and buttons */
+label { display: block; margin-bottom: 0.7rem; font-size: 0.95rem; font-weight: 600; }
+input, select {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #cfc8b4;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+input:focus, select:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+.inline-form label { display: inline-block; vertical-align: top; margin-right: 0.8rem; min-width: 11rem; }
+.form-actions { margin: 0.9rem 0 0; }
+.form-note { font-size: 0.9rem; color: var(--green); margin-left: 0.5rem; }
+.big-number { font-size: 1.3rem; font-weight: 700; margin: 0.6rem 0; }
+
+.btn {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--green);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--soft); }
+.btn.primary { background: var(--green); color: #fff; }
+.btn.primary:hover { background: var(--green-dark); }
+.btn.small { padding: 0.3rem 0.7rem; font-size: 0.85rem; }
+.btn.danger { border-color: var(--rust); color: var(--rust); }
+.btn.danger:hover { background: #fbeeea; }
+
+/* Charts */
+.chart-svg { width: 100%; height: auto; display: block; }
+.chart-label { font-size: 11px; fill: var(--muted); }
+.chart-grid { stroke: #e7e0cf; stroke-width: 1; }
+.donut { max-width: 300px; margin: 0 auto; }
+.donut-total { font-size: 22px; font-weight: 700; fill: var(--ink); }
+.legend { font-size: 0.9rem; color: var(--muted); }
+.legend-item { margin-right: 0.9rem; white-space: nowrap; }
+.swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 0.3rem; vertical-align: -1px; }
+.chart-card { text-align: center; }
+.chart-card h2, .chart-card p { text-align: left; }
+
+/* Goals */
+.goal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.2rem; }
+.goal-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; }
+.goal-figures { font-size: 1.05rem; margin: 0.5rem 0; }
+.goal-left { font-size: 0.9rem; color: var(--muted); margin: 0.5rem 0 0.9rem; }
+.goal-form, .goal-target-form { display: flex; align-items: flex-end; gap: 0.5rem; margin-top: 0.6rem; }
+.goal-form label, .goal-target-form label { flex: 1; margin-bottom: 0; font-size: 0.85rem; }
+.goal-form input, .goal-target-form input { width: 100%; }
+
+/* Breakdown table */
+.breakdown-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.breakdown-table th, .breakdown-table td { padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--line); text-align: left; }
+.breakdown-table th.num, .breakdown-table td.num { text-align: right; white-space: nowrap; }
+.breakdown-table .meter { min-width: 90px; }
+
+/* Footer */
+.site-footer {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 1.2rem 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Phone layout */
+@media (max-width: 760px) {
+  h1 { font-size: 1.55rem; }
+  .site-header { padding: 0.8rem 1rem; }
+  .site-nav { margin-left: 0; }
+  .site-nav a { padding: 0.4rem 0.6rem; font-size: 0.9rem; }
+  .two-col, .stats, .goal-grid { grid-template-columns: 1fr; }
+  .tx-actions { flex-direction: column; }
+  .plan-head { flex-direction: column; gap: 0.1rem; }
+  .plan-figures { white-space: normal; }
+  .breakdown-table th:last-child, .breakdown-table td:last-child { display: none; }
+  .inline-form label { display: block; min-width: 0; }
+}

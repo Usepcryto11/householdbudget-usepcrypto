@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NestEgg — Household Budget</title>
+<meta name="description" content="NestEgg is a household budget site: plan the month, track every expense, compare income with spending, and grow savings goals.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#/">
+    <span class="brand-mark" aria-hidden="true">◉</span>
+    <span class="brand-name">NestEgg</span>
+    <span class="brand-tag">Household Budget</span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="#/" data-route="dashboard">Dashboard</a>
+    <a href="#/planner" data-route="planner">Budget planner</a>
+    <a href="#/expenses" data-route="expenses">Expenses</a>
+    <a href="#/income" data-route="income">Income vs spending</a>
+    <a href="#/goals" data-route="goals">Savings goals</a>
+    <a href="#/breakdown" data-route="breakdown">Categories</a>
+  </nav>
+</header>
+<main id="app" aria-live="polite"></main>
+<footer class="site-footer">
+  <p>NestEgg keeps the Hartley household's budget in one place. Figures are the household's own November 2026 records, stored only in this browser.</p>
+  <p><a href="#/planner">Plan the month</a> · <a href="#/expenses">Add an expense</a> · <a href="#/goals">Grow a savings goal</a></p>
+</footer>
+</body>
+</html>
